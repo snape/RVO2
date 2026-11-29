@@ -1,4 +1,5 @@
 {
+  "$schema": "vscode://schemas/settings/folder",
   "cmake.buildDirectory": "${workspaceFolder}/_build",
   "cmake.preferredGenerators": [
     "Ninja Multi-Config",

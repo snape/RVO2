@@ -1,4 +1,5 @@
 {
+  "$schema": "vscode://schemas/extensions",
   "recommendations": [
     "bazelbuild.vscode-bazel",
     "editorconfig.editorconfig",
