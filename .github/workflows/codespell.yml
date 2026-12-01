@@ -67,8 +67,6 @@ jobs:
               --no-install-recommends install \
             ca-certificates \
             git
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash

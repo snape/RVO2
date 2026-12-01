@@ -72,8 +72,6 @@ jobs:
             ninja-build \
             pkgconf
           dnf config-manager --set-enabled crb
-          dnf clean all
-          rm -rf /var/cache/yum
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -150,9 +148,6 @@ jobs:
             meson \
             ninja \
             pkgconf
-          rm -rf \
-            /var/cache/pacman/pkg/* \
-            /var/lib/pacman/sync/*
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -190,8 +185,6 @@ jobs:
             meson \
             ninja-build \
             pkgconf
-          dnf clean all
-          rm -rf /var/cache/yum
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -265,7 +258,6 @@ jobs:
             meson \
             ninja \
             pkgconf
-          zypper -n -q cc -a
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -304,8 +296,6 @@ jobs:
             meson \
             ninja-build \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -346,8 +336,6 @@ jobs:
             meson \
             ninja-build \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -391,8 +379,6 @@ jobs:
             meson \
             ninja-build \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -439,8 +425,6 @@ jobs:
             meson \
             ninja-build \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash

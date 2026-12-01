@@ -75,8 +75,6 @@ jobs:
             rpm-build
           dnf config-manager --set-enabled crb
           dnf install -q -y doxygen
-          dnf clean all
-          rm -rf /var/cache/yum
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -175,9 +173,6 @@ jobs:
             graphviz \
             make \
             pkgconf
-          rm -rf \
-            /var/cache/pacman/pkg/* \
-            /var/lib/pacman/sync/*
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -226,8 +221,6 @@ jobs:
             make \
             pkgconf-pkg-config \
             rpm-build
-          dnf clean all
-          rm -rf /var/cache/yum
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -321,7 +314,6 @@ jobs:
             make \
             pkgconf \
             rpm-build
-          zypper -n -q cc -a
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -372,8 +364,6 @@ jobs:
             graphviz \
             make \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -426,8 +416,6 @@ jobs:
             graphviz \
             make \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -483,8 +471,6 @@ jobs:
             llvm \
             make \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -541,8 +527,6 @@ jobs:
             llvm \
             make \
             pkgconf
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
