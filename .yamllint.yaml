@@ -31,6 +31,7 @@
 # <https://gamma.cs.unc.edu/AVO/>
 #
 
+# yaml-language-server: $schema=https://json.schemastore.org/yamllint.json
 ---
 extends: default
 
