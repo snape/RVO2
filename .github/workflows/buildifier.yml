@@ -84,14 +84,10 @@ jobs:
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
           apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
-            upgrade
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             git \
             wget
-          apt-get -qq -o Dpkg::Use-Pty=0 autoremove
-          rm -rf /var/lib/apt/lists/*
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/buildifier \
             https://github.com/bazelbuild/buildtools/releases/latest/download/buildifier-linux-amd64
