@@ -15,6 +15,10 @@ workflows:
     '.github/workflows/check-jsonschema.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
+    '.github/workflows/clang-format.yml':
+        - 'actions/checkout@v7.0.1'
+    '.github/workflows/clang-tidy.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/cmake.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/codeql.yml':
@@ -23,12 +27,34 @@ workflows:
     '.github/workflows/codespell.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
+    '.github/workflows/coverage.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/download-artifact@v8.0.2'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'deepsourcelabs/test-coverage-action@master'
+    '.github/workflows/cppcheck.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'github/codeql-action@v4.39.5'
+    '.github/workflows/cpplint.yml':
+        - 'actions/checkout@v7.0.1'
+    '.github/workflows/detect-secrets.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/docker.yml':
         - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/setup-buildx-action@v4.4.1'
+    '.github/workflows/gersemi.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/hadolint.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/iwyu.yml':
+        - 'actions/checkout@v7.0.1'
+    '.github/workflows/lizard.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/markdownlint.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/meson-format.yml':
@@ -39,6 +65,10 @@ workflows:
     '.github/workflows/reuse.yml':
         - 'actions/checkout@v7.0.1'
         - 'fsfe/reuse-action@v6.0.0'
+    '.github/workflows/sanitizer.yml':
+        - 'actions/checkout@v7.0.1'
+    '.github/workflows/valgrind.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/validate-cff.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
@@ -55,11 +85,26 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/download-artifact@v8.0.2':
+        ref: 'v8.0.2'
+        commit: 'sha1-9000827ccba6bdab643e8b6fd33ac0654aef8333'
+        owner_id: 44036562
+        repo_id: 192626254
+    'actions/upload-artifact@v7.0.2':
+        ref: 'v7.0.2'
+        commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+        owner_id: 44036562
+        repo_id: 192625955
     'astral-sh/setup-uv@v10.4.2':
         ref: 'v10.4.2'
         commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
+    'deepsourcelabs/test-coverage-action@master':
+        ref: 'master'
+        commit: 'sha1-4284bb73a04adb39faaa6bfcc2d0e3dd137ffed7'
+        owner_id: 40287229
+        repo_id: 283791292
     'docker/build-push-action@v7.4.0':
         ref: 'v7.4.0'
         commit: 'sha1-c3c9e263c25d99ce0380d002d59b67737d91b0dc'
