@@ -59,7 +59,6 @@ RUN export DEBIAN_FRONTEND=noninteractive \
     clang-tidy \
     clang-tools \
     cmake \
-    cmake-format \
     codespell \
     cppcheck \
     cpplint \
