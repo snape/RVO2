@@ -93,6 +93,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -112,7 +113,8 @@ jobs:
           apk add --no-cache \
             bazel \
             ca-certificates \
-            git
+            git \
+            tar
           . /etc/os-release
           echo "os=${ID}-${VERSION_ID}" >> "$GITHUB_OUTPUT"
         shell: sh
@@ -130,6 +132,7 @@ jobs:
         run: |
           bazel test \
             --config=alpine \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -173,6 +176,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -218,6 +222,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -256,6 +261,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -301,6 +307,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -349,6 +356,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
@@ -397,6 +405,7 @@ jobs:
       - name: build test package
         run: |
           bazel test \
+            --copt=-Werror \
             --features=treat_warnings_as_errors \
             --flaky_test_attempts=3 \
             ...
