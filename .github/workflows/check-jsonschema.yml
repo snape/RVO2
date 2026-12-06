@@ -40,18 +40,26 @@ on:  # yamllint disable-line rule:truthy
     branches:
       - main
     paths:
+      - '**/*.json'
+      - .github/actionlint.yaml
       - .github/workflows/*.yaml
       - .github/workflows/*.yml
+      - .hadolint.yaml
+      - .pre-commit-config.yaml
+      - .yamllint.yaml
       - compose.yaml
-      - renovate.json
   pull_request:
     branches:
       - main
     paths:
+      - '**/*.json'
+      - .github/actionlint.yaml
       - .github/workflows/*.yaml
       - .github/workflows/*.yml
+      - .hadolint.yaml
+      - .pre-commit-config.yaml
+      - .yamllint.yaml
       - compose.yaml
-      - renovate.json
   schedule:
     - cron: '20 9 * * *'
 
@@ -91,6 +99,11 @@ jobs:
       - name: install python
         run: uv python install
         shell: bash
+      - name: cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/check_jsonschema
+          key: ${{ runner.os }}-check-jsonschema-${{ hashFiles('.github/workflows/check-jsonschema.yml') }}  # yamllint disable-line rule:line-length
       - name: check-github-workflows
         run: |
           shopt -s nullglob
@@ -111,4 +124,35 @@ jobs:
         shell: bash
       - name: check-renovate
         run: uvx check-jsonschema --builtin-schema vendor.renovate renovate.json
+        shell: bash
+      - name: check-actionlint
+        run: |
+          uvx check-jsonschema \
+            --schemafile https://json.schemastore.org/actionlint.json \
+            .github/actionlint.yaml
+        shell: bash
+      - name: check-hadolint
+        run: |
+          uvx check-jsonschema .hadolint.yaml --schemafile \
+            https://raw.githubusercontent.com/hadolint/hadolint/master/contrib/hadolint.json
+        shell: bash
+      - name: check-pre-commit
+        run: |
+          uvx check-jsonschema \
+            --schemafile https://json.schemastore.org/pre-commit-config.json \
+            .pre-commit-config.yaml
+        shell: bash
+      - name: check-yamllint
+        run: |
+          uvx check-jsonschema \
+            --schemafile https://json.schemastore.org/yamllint.json \
+            .yamllint.yaml
+        shell: bash
+      - name: check-json
+        run: |
+          shopt -s dotglob globstar nullglob
+          files=(**/*.json)
+          if ((${#files[@]} > 0)); then
+            echo '{}' | uvx --with orjson check-jsonschema --schemafile - "${files[@]}"
+          fi
         shell: bash

@@ -13,6 +13,7 @@ workflows:
     '.github/workflows/buildifier.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/check-jsonschema.yml':
+        - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/cmake.yml':
