@@ -744,7 +744,9 @@ jobs:
                 Install-Module -Force -Name Microsoft.WinGet.Client
                 $moduleInstalled = $true
               }
-              foreach ($id in @('Git.Git', 'Kitware.CMake', 'LLVM.LLVM', 'Ninja-build.Ninja')) {  # yamllint disable-line rule:line-length
+              foreach ($id in @(
+                'Git.Git', 'Kitware.CMake', 'LLVM.LLVM', 'Ninja-build.Ninja'
+              )) {
                 $package = Get-WinGetPackage -Id $id `
                   -MatchOption Equals -ErrorAction SilentlyContinue
                 if (-not $package) {
@@ -781,10 +783,13 @@ jobs:
       - name: build test package
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"  # yamllint disable-line rule:line-length
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} `
+            "Microsoft Visual Studio\Installer\vswhere.exe"
           $vsPath = & $vswhere -latest -property installationPath
-          Import-Module "$vsPath\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"  # yamllint disable-line rule:line-length
-          Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation -DevCmdArguments "-arch=amd64 -host_arch=amd64"  # yamllint disable-line rule:line-length
+          Import-Module (Join-Path $vsPath `
+            "Common7\Tools\Microsoft.VisualStudio.DevShell.dll")
+          Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation `
+            -DevCmdArguments "-arch=amd64 -host_arch=amd64"
           mkdir _build
           cd _build
           cmake `
@@ -825,7 +830,9 @@ jobs:
                 Install-Module -Force -Name Microsoft.WinGet.Client
                 $moduleInstalled = $true
               }
-              foreach ($id in @('Git.Git', 'Kitware.CMake', 'LLVM.LLVM', 'Ninja-build.Ninja')) {  # yamllint disable-line rule:line-length
+              foreach ($id in @(
+                'Git.Git', 'Kitware.CMake', 'LLVM.LLVM', 'Ninja-build.Ninja'
+              )) {
                 $package = Get-WinGetPackage -Id $id `
                   -MatchOption Equals -ErrorAction SilentlyContinue
                 if (-not $package) {
@@ -862,10 +869,13 @@ jobs:
       - name: build test package
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"  # yamllint disable-line rule:line-length
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} `
+            "Microsoft Visual Studio\Installer\vswhere.exe"
           $vsPath = & $vswhere -latest -property installationPath
-          Import-Module "$vsPath\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"  # yamllint disable-line rule:line-length
-          Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation -DevCmdArguments "-arch=arm64 -host_arch=arm64"  # yamllint disable-line rule:line-length
+          Import-Module (Join-Path $vsPath `
+            "Common7\Tools\Microsoft.VisualStudio.DevShell.dll")
+          Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation `
+            -DevCmdArguments "-arch=arm64 -host_arch=arm64"
           mkdir _build
           cd _build
           cmake `

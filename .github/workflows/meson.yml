@@ -609,7 +609,9 @@ jobs:
         run: |
           Install-Module -Force -Name Microsoft.WinGet.Client
           Repair-WinGetPackageManager -Force -Latest
-          foreach ($id in @('Git.Git', 'LLVM.LLVM', 'mesonbuild.meson', 'Ninja-build.Ninja')) {  # yamllint disable-line rule:line-length
+          foreach ($id in @(
+            'Git.Git', 'LLVM.LLVM', 'mesonbuild.meson', 'Ninja-build.Ninja'
+          )) {
             $package = Get-WinGetPackage -Id $id `
               -MatchOption Equals -ErrorAction SilentlyContinue
             if (-not $package) {
@@ -669,7 +671,9 @@ jobs:
         run: |
           Install-Module -Force -Name Microsoft.WinGet.Client
           Repair-WinGetPackageManager -Force -Latest
-          foreach ($id in @('Git.Git', 'LLVM.LLVM', 'mesonbuild.meson', 'Ninja-build.Ninja')) {  # yamllint disable-line rule:line-length
+          foreach ($id in @(
+            'Git.Git', 'LLVM.LLVM', 'mesonbuild.meson', 'Ninja-build.Ninja'
+          )) {
             $package = Get-WinGetPackage -Id $id `
               -MatchOption Equals -ErrorAction SilentlyContinue
             if (-not $package) {
