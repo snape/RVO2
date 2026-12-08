@@ -35,49 +35,96 @@
 ---
 repos:
   - repo: https://codeberg.org/fsfe/reuse-tool
-    rev: v6.2.0
+    rev: v6.3.0
     hooks:
       - id: reuse-lint-file
+        name: reuse
 
   - repo: https://github.com/adrienverge/yamllint
     rev: v1.38.0
     hooks:
       - id: yamllint
+        name: yamllint
         args:
           - --format
           - parsable
 
+  - repo: https://github.com/citation-file-format/cffconvert
+    rev: b6045d78aac9e02b039703b030588d54d53262ac
+    hooks:
+      - id: validate-cff
+        name: validate-cff
+
   - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.2
+    rev: v2.4.3
     hooks:
       - id: codespell
+        name: codespell
 
-  - repo: https://github.com/pocc/pre-commit-hooks
-    rev: master
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.15.1
     hooks:
-      - id: clang-format
-        entry: >-
-          sh -c 'set -eu;
-          if [ "$(uname -s)" = Darwin ]; then
-            PATH="/opt/homebrew/opt/llvm/bin:${PATH}";
-          fi;
-          exec clang-format-hook "$@"' --
-      - id: cpplint
+      - id: hadolint
+        name: hadolint
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.1
+    hooks:
+      - id: markdownlint
+        name: markdownlint
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      - id: check-added-large-files
       - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-illegal-windows-names
       - id: check-json
       - id: check-merge-conflict
+      - id: check-shebang-scripts-are-executable
+      - id: check-symlinks
+      - id: check-xml
       - id: check-yaml
+      - id: destroyed-symlinks
+      - id: detect-private-key
       - id: end-of-file-fixer
+      - id: fix-byte-order-marker
+      - id: mixed-line-ending
+      - id: requirements-txt-fixer
       - id: trailing-whitespace
         exclude: (?i)\.(markdown|md)$
+
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-compose-spec
+      - id: check-dependabot
+      - id: check-github-workflows
+      - id: check-github-workflows-require-timeout
+      - id: check-renovate
 
   - repo: https://github.com/rhysd/actionlint
     rev: v1.7.12
     hooks:
       - id: actionlint
+        name: actionlint
         args:
           - -oneline
+
+  - repo: local
+    hooks:
+      - id: buildifier
+        name: buildifier
+        language: system
+        entry: >-
+          sh -c 'command -v buildifier > /dev/null 2>&1 || exit 0;
+          exec buildifier --lint=warn "$@"' --
+        files: (^|/)(BUILD|WORKSPACE|WORKSPACE\.bzlmod)$|\.(bzl|bazel)$
+      - id: meson-format
+        name: meson-format
+        language: system
+        entry: >-
+          sh -c 'command -v meson > /dev/null 2>&1 || exit 0;
+          exec meson format --inplace "$@"' --
+        files: (^|/)(meson\.(build|options)|meson_options\.txt)$
