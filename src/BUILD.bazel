@@ -34,6 +34,7 @@
 # <https://gamma.cs.unc.edu/RVO2/>
 #
 
+load("@bazel_skylib//rules:expand_template.bzl", "expand_template")
 load("@rules_cc//cc:defs.bzl", "cc_library")
 load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files")
 
@@ -42,11 +43,11 @@ package(default_package_metadata = [
     "//:package_info",
 ])
 
-genrule(
+expand_template(
     name = "export",
-    srcs = ["Export.h.in"],
-    outs = ["Export.h"],
-    cmd = "sed 's/@PREFIX@/RVO/g' $< > $@",
+    out = "Export.h",
+    substitutions = {"@PREFIX@": "RVO"},
+    template = "Export.h.in",
 )
 
 filegroup(
