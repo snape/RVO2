@@ -202,7 +202,7 @@ directory. License compliance is verified by the `reuse` pre-commit hook.
 Copyright is held by the University of North Carolina at Chapel Hill. All
 source files include the SPDX copyright notice:
 
-```
+```text
 SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill
 ```
 
@@ -300,8 +300,8 @@ following platforms:
 | Fedora         | amd64        | CMake, Bazel, Meson |
 | openSUSE Leap  | amd64        | CMake, Bazel, Meson |
 | Ubuntu         | amd64, arm64 | CMake, Bazel, Meson |
-| macOS          | arm64                | CMake, Bazel, Meson |
-| Windows        | amd64, arm64         | CMake, Bazel, Meson |
+| macOS          | arm64        | CMake, Bazel, Meson |
+| Windows        | amd64, arm64 | CMake, Bazel, Meson |
 
 ## Security [7]
 
