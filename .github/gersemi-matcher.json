@@ -1,0 +1,14 @@
+{
+  "problemMatcher": [
+    {
+      "owner": "gersemi",
+      "severity": "warning",
+      "pattern": [
+        {
+          "regexp": "^((?:CMakeLists\\.txt|.+\\.cmake))$",
+          "file": 1
+        }
+      ]
+    }
+  ]
+}
