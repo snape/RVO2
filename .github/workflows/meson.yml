@@ -55,6 +55,7 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.cmake'
       - '**/*.cmake.in'
       - '**/CMakeLists.txt'
+      - '**/CMakeLists.txt.in'
       - .gersemirc
       - CMakePresets.json
   pull_request:
@@ -76,6 +77,7 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.cmake'
       - '**/*.cmake.in'
       - '**/CMakeLists.txt'
+      - '**/CMakeLists.txt.in'
       - .gersemirc
       - CMakePresets.json
   schedule:

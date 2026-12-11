@@ -41,7 +41,9 @@ on:  # yamllint disable-line rule:truthy
       - main
     paths:
       - '**/CMakeLists.txt'
+      - '**/CMakeLists.txt.in'
       - '**/*.cmake'
+      - '**/*.cmake.in'
       - .gersemirc
       - .github/workflows/gersemi.yml
   pull_request:
@@ -49,7 +51,9 @@ on:  # yamllint disable-line rule:truthy
       - main
     paths:
       - '**/CMakeLists.txt'
+      - '**/CMakeLists.txt.in'
       - '**/*.cmake'
+      - '**/*.cmake.in'
       - .gersemirc
       - .github/workflows/gersemi.yml
   schedule:
