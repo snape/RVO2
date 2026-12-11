@@ -91,12 +91,12 @@ jobs:
         with:
           enable-cache: true
       - name: install python
-        run: uv python install
+        run: uv python install 3.14
         shell: bash
       - name: add problem matcher
         run: |
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/gersemi-matcher.json"
         shell: bash
       - name: gersemi
-        run: uvx gersemi --check .
+        run: uvx --python 3.14 gersemi --check .
         shell: bash
