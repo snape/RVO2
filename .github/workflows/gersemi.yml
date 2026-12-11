@@ -41,7 +41,6 @@ on:  # yamllint disable-line rule:truthy
       - main
     paths:
       - '**/CMakeLists.txt'
-      - '**/CMakeLists.txt.in'
       - '**/*.cmake'
       - '**/*.cmake.in'
       - .gersemirc
@@ -51,7 +50,6 @@ on:  # yamllint disable-line rule:truthy
       - main
     paths:
       - '**/CMakeLists.txt'
-      - '**/CMakeLists.txt.in'
       - '**/*.cmake'
       - '**/*.cmake.in'
       - .gersemirc
