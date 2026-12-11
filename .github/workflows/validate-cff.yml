@@ -49,7 +49,7 @@ on:  # yamllint disable-line rule:truthy
       - .github/workflows/validate-cff.yml
       - CITATION.cff
   schedule:
-    - cron: '00 9 * * *'
+    - cron: '51 3 * * *'
 
 permissions:
   contents: read

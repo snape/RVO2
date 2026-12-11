@@ -51,7 +51,7 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.yml'
       - .yamllint
   schedule:
-    - cron: '30 7 * * *'
+    - cron: '15 3 * * *'
 
 permissions:
   contents: read

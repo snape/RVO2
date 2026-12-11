@@ -51,7 +51,7 @@ on:  # yamllint disable-line rule:truthy
       - .dockerignore
       - .github/workflows/docker.yml
   schedule:
-    - cron: '20 8 * * 3'
+    - cron: '37 2 * * 4'
 
 permissions:
   contents: read

@@ -55,7 +55,7 @@ on:  # yamllint disable-line rule:truthy
       - .hadolint.yml
       - Dockerfile
   schedule:
-    - cron: '50 7 * * *'
+    - cron: '33 3 * * *'
 
 permissions:
   contents: read

@@ -39,11 +39,45 @@ on:  # yamllint disable-line rule:truthy
   push:
     branches:
       - main
+    paths-ignore:
+      - '**/*.cmake'
+      - '**/*.cmake.in'
+      - '**/CMakeLists.txt'
+      - .gersemirc
+      - CMakePresets.json
+      - '**/meson.build'
+      - '**/meson.options'
+      - meson.format
+      - '**/*.csproj'
+      - '**/*.sln'
+      - '**/*.slnx'
+      - global.json
+      - '**/*.gradle'
+      - 'gradle/**'
+      - gradlew
+      - gradlew.bat
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - '**/*.cmake'
+      - '**/*.cmake.in'
+      - '**/CMakeLists.txt'
+      - .gersemirc
+      - CMakePresets.json
+      - '**/meson.build'
+      - '**/meson.options'
+      - meson.format
+      - '**/*.csproj'
+      - '**/*.sln'
+      - '**/*.slnx'
+      - global.json
+      - '**/*.gradle'
+      - 'gradle/**'
+      - gradlew
+      - gradlew.bat
   schedule:
-    - cron: '0 5 * * *'
+    - cron: '7 0 * * *'
 
 permissions:
   contents: read

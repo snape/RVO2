@@ -39,11 +39,47 @@ on:  # yamllint disable-line rule:truthy
   push:
     branches:
       - main
+    paths-ignore:
+      - '**/*.bzl'
+      - '**/BUILD'
+      - '**/BUILD.bazel'
+      - '**/MODULE.bazel'
+      - '**/WORKSPACE'
+      - '**/WORKSPACE.bazel'
+      - '**/WORKSPACE.bzlmod'
+      - .bazelignore
+      - .bazelrc
+      - .bazelversion
+      - .buildifier.json
+      - MODULE.bazel.lock
+      - '**/*.cmake'
+      - '**/*.cmake.in'
+      - '**/CMakeLists.txt'
+      - .gersemirc
+      - CMakePresets.json
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - '**/*.bzl'
+      - '**/BUILD'
+      - '**/BUILD.bazel'
+      - '**/MODULE.bazel'
+      - '**/WORKSPACE'
+      - '**/WORKSPACE.bazel'
+      - '**/WORKSPACE.bzlmod'
+      - .bazelignore
+      - .bazelrc
+      - .bazelversion
+      - .buildifier.json
+      - MODULE.bazel.lock
+      - '**/*.cmake'
+      - '**/*.cmake.in'
+      - '**/CMakeLists.txt'
+      - .gersemirc
+      - CMakePresets.json
   schedule:
-    - cron: '30 5 * * *'
+    - cron: '7 2 * * *'
 
 permissions:
   contents: read

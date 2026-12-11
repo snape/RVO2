@@ -61,7 +61,7 @@ on:  # yamllint disable-line rule:truthy
       - .yamllint.yaml
       - compose.yaml
   schedule:
-    - cron: '20 9 * * *'
+    - cron: '57 3 * * *'
 
 permissions:
   contents: read
