@@ -126,6 +126,7 @@ RUN export DEBIAN_FRONTEND=noninteractive \
   && pipx install --global \
     cffconvert \
     check-jsonschema \
+    gersemi \
     lizard \
     pre-commit \
   && echo "ubuntu ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/ubuntu \

@@ -57,7 +57,7 @@ on:  # yamllint disable-line rule:truthy
       - .mdlrc
       - .mdlrc.style
   schedule:
-    - cron: '50 7 * * *'
+    - cron: '39 3 * * *'
 
 permissions:
   contents: read

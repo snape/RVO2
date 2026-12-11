@@ -43,7 +43,7 @@ on:  # yamllint disable-line rule:truthy
     branches:
       - main
   schedule:
-    - cron: '50 4 * * 3'
+    - cron: '37 2 * * 1'
 
 permissions:
   actions: read

@@ -39,11 +39,51 @@ on:  # yamllint disable-line rule:truthy
   push:
     branches:
       - main
+    paths-ignore:
+      - '**/*.bzl'
+      - '**/BUILD'
+      - '**/BUILD.bazel'
+      - '**/MODULE.bazel'
+      - '**/WORKSPACE'
+      - '**/WORKSPACE.bazel'
+      - '**/WORKSPACE.bzlmod'
+      - .bazelignore
+      - .bazelrc
+      - .bazelversion
+      - .buildifier.json
+      - MODULE.bazel.lock
+      - '**/meson.build'
+      - '**/meson.options'
+      - meson.format
+      - '**/*.gradle'
+      - 'gradle/**'
+      - gradlew
+      - gradlew.bat
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - '**/*.bzl'
+      - '**/BUILD'
+      - '**/BUILD.bazel'
+      - '**/MODULE.bazel'
+      - '**/WORKSPACE'
+      - '**/WORKSPACE.bazel'
+      - '**/WORKSPACE.bzlmod'
+      - .bazelignore
+      - .bazelrc
+      - .bazelversion
+      - .buildifier.json
+      - MODULE.bazel.lock
+      - '**/meson.build'
+      - '**/meson.options'
+      - meson.format
+      - '**/*.gradle'
+      - 'gradle/**'
+      - gradlew
+      - gradlew.bat
   schedule:
-    - cron: '10 5 * * *'
+    - cron: '7 1 * * *'
 
 permissions:
   contents: read

@@ -57,7 +57,7 @@ on:  # yamllint disable-line rule:truthy
       - .github/workflows/*.yml
       - .shellcheckrc
   schedule:
-    - cron: '40 7 * * *'
+    - cron: '21 3 * * *'
 
 permissions:
   contents: read

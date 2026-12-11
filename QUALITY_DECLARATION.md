@@ -143,6 +143,8 @@ and on a daily schedule:
   checks spelling in source files and documentation with codespell.
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): builds the
   development environment Docker image (amd64 and arm64) on a weekly schedule.
+- [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml): enforces
+  CMake file formatting with gersemi.
 - [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml): lints
   the Dockerfile with hadolint.
 - [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml):
@@ -262,6 +264,8 @@ treated as errors in CI:
   `openmp-*` checks, with `WarningsAsErrors: '*'`
 - **cpplint**: Google C++ style enforcement via [`CPPLINT.cfg`](CPPLINT.cfg)
 - **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+- **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
+  [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
 - **CodeQL**: GitHub's semantic code analysis for C++ via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`

@@ -28,6 +28,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/setup-buildx-action@v4.4.1'
+    '.github/workflows/gersemi.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/hadolint.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/markdownlint.yml':

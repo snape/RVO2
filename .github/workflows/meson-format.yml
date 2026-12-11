@@ -53,7 +53,7 @@ on:  # yamllint disable-line rule:truthy
       - meson.format
       - .github/workflows/meson-format.yml
   schedule:
-    - cron: '55 7 * * *'
+    - cron: '43 3 * * *'
 
 permissions:
   contents: read

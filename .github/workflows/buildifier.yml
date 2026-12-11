@@ -63,7 +63,7 @@ on:  # yamllint disable-line rule:truthy
       - .buildifier.json
       - .github/workflows/buildifier.yml
   schedule:
-    - cron: '50 7 * * *'
+    - cron: '27 3 * * *'
 
 permissions:
   contents: read
