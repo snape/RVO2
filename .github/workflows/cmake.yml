@@ -604,6 +604,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = 'Stop'
           $moduleInstalled = $false
@@ -690,6 +692,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = 'Stop'
           $moduleInstalled = $false
@@ -775,6 +779,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = 'Stop'
           $moduleInstalled = $false
@@ -861,6 +867,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $ErrorActionPreference = 'Stop'
           $moduleInstalled = $false
