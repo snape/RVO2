@@ -5,8 +5,9 @@
       "severity": "warning",
       "pattern": [
         {
-          "regexp": "^((?:CMakeLists\\.txt|.+\\.cmake))$",
-          "file": 1
+          "regexp": "^((?:.+/)?CMakeLists\\.txt|.+\\.cmake)$",
+          "file": 1,
+          "message": 1
         }
       ]
     }
