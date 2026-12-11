@@ -501,6 +501,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-winget-
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           Install-Module -Force -Name Microsoft.WinGet.Client
           Repair-WinGetPackageManager -Force -Latest
@@ -572,6 +574,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-winget-
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           Install-Module -Force -Name Microsoft.WinGet.Client
           Repair-WinGetPackageManager -Force -Latest
@@ -642,6 +646,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-winget-
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           Install-Module -Force -Name Microsoft.WinGet.Client
           Repair-WinGetPackageManager -Force -Latest
@@ -704,6 +710,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-winget-
       - name: setup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           Install-Module -Force -Name Microsoft.WinGet.Client
           Repair-WinGetPackageManager -Force -Latest
