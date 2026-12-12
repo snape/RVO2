@@ -130,6 +130,10 @@ and on a daily schedule:
 - [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml):
   validates [`compose.yaml`](compose.yaml) and [`renovate.json`](renovate.json)
   against their respective schemas.
+- [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml):
+  enforces code formatting via clang-format.
+- [`.github/workflows/clang-tidy.yml`](.github/workflows/clang-tidy.yml):
+  runs clang-tidy static analysis with warnings as errors.
 - [`.github/workflows/cmake.yml`](.github/workflows/cmake.yml): builds and tests
   with CMake on AlmaLinux, Alpine Linux, Arch Linux, Fedora, openSUSE, Ubuntu
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64).
@@ -141,14 +145,27 @@ and on a daily schedule:
   a weekly schedule.
 - [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml):
   checks spelling in source files and documentation with codespell.
+- [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml):
+  measures code coverage with gcovr on Debian (amd64 and arm64), publishes
+  an XML report, and uploads results to DeepSource on each push to `main`.
+- [`.github/workflows/cppcheck.yml`](.github/workflows/cppcheck.yml): runs
+  cppcheck static analysis with all checks enabled and suppressions configured
+  via [`.cppcheck-suppressions.xml`](.cppcheck-suppressions.xml); results are
+  uploaded to GitHub Code Scanning as SARIF.
 - [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml): enforces
   Google C++ style with cpplint.
+- [`.github/workflows/detect-secrets.yml`](.github/workflows/detect-secrets.yml):
+  scans for accidentally committed secrets against a maintained baseline.
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): builds the
   development environment Docker image (amd64 and arm64) on a weekly schedule.
 - [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml): enforces
   CMake file formatting with gersemi.
 - [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml): lints
   the Dockerfile with hadolint.
+- [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml): checks include
+  hygiene with include-what-you-use.
+- [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml): measures
+  cyclomatic complexity with lizard.
 - [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml):
   lints Markdown files with markdownlint.
 - [`.github/workflows/meson-format.yml`](.github/workflows/meson-format.yml):
@@ -160,6 +177,12 @@ and on a daily schedule:
   builds enable LTO (`-Db_lto=true`), `openmp`, and `werror`.
 - [`.github/workflows/reuse.yml`](.github/workflows/reuse.yml): verifies
   REUSE license compliance.
+- [`.github/workflows/sanitizer.yml`](.github/workflows/sanitizer.yml): runs the
+  test suite under AddressSanitizer, ThreadSanitizer, and
+  UndefinedBehaviorSanitizer on Debian (amd64 and arm64).
+- [`.github/workflows/valgrind.yml`](.github/workflows/valgrind.yml): runs the
+  test suite under Valgrind on Debian (amd64 and arm64) with full leak
+  checking.
 - [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml):
   validates [`CITATION.cff`](CITATION.cff) against the CFF schema.
 - [`.github/workflows/yamllint.yml`](.github/workflows/yamllint.yml): lints
@@ -241,10 +264,10 @@ individual API functions are not currently present.
 
 ### Coverage [4.iii]
 
-Code coverage is not currently tracked. The three simulation scenarios provide
-broad functional coverage of the library, but no formal coverage measurement
-or policy is in place. This is a known gap relative to Quality Level 2
-requirements.
+Code coverage is measured in CI on Debian (amd64 and arm64) via
+[`.github/workflows/coverage.yml`](.github/workflows/coverage.yml) using `gcovr`
+over the simulation test suite. Combined Cobertura XML reports are generated on
+every push and pull request and published to DeepSource on pushes to `main`.
 
 ### Performance [4.iv]
 
@@ -255,25 +278,67 @@ processing), but no automated performance benchmarks are run in CI.
 
 ### Linters and Static Analysis [4.v]
 
-The following linters and static analysis tools are enforced, with all warnings
-treated as errors in CI:
+The following linters and formatters are enforced, with all warnings treated as
+errors in CI:
 
+- **actionlint**: workflow validation via
+  [`.github/workflows/actionlint.yml`](.github/workflows/actionlint.yml)
+- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+  and [`.github/workflows/buildifier.yml`](.github/workflows/buildifier.yml)
+- **check-jsonschema**: JSON and YAML schema validation via
+  [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml)
 - **clang-format**: code formatting enforced via [`.clang-format`](.clang-format)
   (Google style with `PointerAlignment: Right`)
-- **clang-tidy**: static analysis via [`.clang-tidy`](.clang-tidy), enabling
-  `bugprone-*`, `cert-*`, `clang-analyzer-*`, `cppcoreguidelines-*`,
-  `google-*`, `performance-*`, `portability-*`, `readability-*`, and
-  `openmp-*` checks, with `WarningsAsErrors: '*'`
+- **codespell**: spell checking via
+  [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml)
 - **cpplint**: Google C++ style enforcement via [`CPPLINT.cfg`](CPPLINT.cfg)
-- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+  and [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml)
+- **detect-secrets**: secret scanning against a maintained baseline via
+  [`.secrets.baseline`](.secrets.baseline) and
+  [`.github/workflows/detect-secrets.yml`](.github/workflows/detect-secrets.yml)
 - **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
   [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
+- **hadolint**: Dockerfile linting via [`.hadolint.yaml`](.hadolint.yaml) and
+  [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml)
+- **meson format**: Meson build file formatting enforced via
+  [`.github/workflows/meson-format.yml`](.github/workflows/meson-format.yml)
+- **validate-cff**: CFF schema validation via
+  [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml)
+- **yamllint**: YAML file linting via
+  [`.github/workflows/yamllint.yml`](.github/workflows/yamllint.yml) and
+  [`.yamllint.yaml`](.yamllint.yaml)
 - **CodeQL**: GitHub's semantic code analysis for C++ via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`
   (workflow validation), REUSE compliance, case-conflict, JSON, YAML, and
   merge-conflict detection, end-of-file and trailing-whitespace normalization
   via [`.pre-commit-config.yaml`](.pre-commit-config.yaml)
+
+The following static analysis tools are enforced in CI:
+
+- **clang-tidy**: static analysis via [`.clang-tidy`](.clang-tidy), enabling
+  `bugprone-*`, `cert-*`, `clang-analyzer-*`, `cppcoreguidelines-*`,
+  `google-*`, `performance-*`, `portability-*`, `readability-*`, and
+  `openmp-*` checks, with `WarningsAsErrors: '*'`
+- **CodeQL**: GitHub's semantic code analysis for C++ via
+  [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
+- **cppcheck**: static analysis with all checks enabled and suppressions
+  configured via [`.cppcheck-suppressions.xml`](.cppcheck-suppressions.xml);
+  results uploaded to GitHub Code Scanning as SARIF
+- **include-what-you-use**: include hygiene checked via
+  [`.iwyu_mappings.imp`](.iwyu_mappings.imp)
+- **lizard**: cyclomatic complexity analysis via
+  [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml)
+
+The following dynamic analysis tools are run against the test suite in CI:
+
+- **AddressSanitizer, ThreadSanitizer, UndefinedBehaviorSanitizer**: enabled
+  via [`.github/workflows/sanitizer.yml`](.github/workflows/sanitizer.yml)
+  on Debian (amd64 and arm64) with `halt_on_error=1`
+- **Valgrind**: memory error detection via
+  [`.github/workflows/valgrind.yml`](.github/workflows/valgrind.yml) on
+  Debian (amd64 and arm64) with `--leak-check=full` and
+  `--errors-for-leak-kinds=definite,indirect`
 
 ## Dependencies [5]
 
