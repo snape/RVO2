@@ -132,6 +132,8 @@ and on a daily schedule:
   against their respective schemas.
 - [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml):
   enforces code formatting via clang-format.
+- [`.github/workflows/clang-tidy.yml`](.github/workflows/clang-tidy.yml):
+  runs clang-tidy static analysis with warnings as errors.
 - [`.github/workflows/cmake.yml`](.github/workflows/cmake.yml): builds and tests
   with CMake on AlmaLinux, Alpine Linux, Arch Linux, Fedora, openSUSE, Ubuntu
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64).
@@ -153,6 +155,8 @@ and on a daily schedule:
   uploaded to GitHub Code Scanning as SARIF.
 - [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml): enforces
   Google C++ style with cpplint.
+- [`.github/workflows/detect-secrets.yml`](.github/workflows/detect-secrets.yml):
+  scans for accidentally committed secrets against a maintained baseline.
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): builds the
   development environment Docker image (amd64 and arm64) on a weekly schedule.
 - [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml): enforces
@@ -278,23 +282,43 @@ processing), but no automated performance benchmarks are run in CI.
 
 ### Linters and Static Analysis [4.v]
 
-The following linters and static analysis tools are enforced, with all warnings
-treated as errors in CI:
+The following linters and formatters are enforced, with all warnings treated as
+errors in CI:
 
+- **actionlint**: workflow validation via
+  [`.github/workflows/actionlint.yml`](.github/workflows/actionlint.yml)
+- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+  and [`.github/workflows/buildifier.yml`](.github/workflows/buildifier.yml)
+- **check-jsonschema**: JSON and YAML schema validation via
+  [`.github/workflows/check-jsonschema.yml`](.github/workflows/check-jsonschema.yml)
 - **clang-format**: code formatting enforced via [`.clang-format`](.clang-format)
   (Google style with `PointerAlignment: Right`) and
   [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml)
-- **include-what-you-use**: include hygiene checked via
-  [`.iwyu_mappings.imp`](.iwyu_mappings.imp) and
-  [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml)
 - **clang-tidy**: static analysis via [`.clang-tidy`](.clang-tidy), enabling
   `bugprone-*`, `cert-*`, `clang-analyzer-*`, `cppcoreguidelines-*`,
   `google-*`, `performance-*`, `portability-*`, `readability-*`, and
   `openmp-*` checks, with `WarningsAsErrors: '*'`
+- **include-what-you-use**: include hygiene checked via
+  [`.iwyu_mappings.imp`](.iwyu_mappings.imp) and
+  [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml)
+- **codespell**: spell checking via
+  [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml)
 - **cpplint**: Google C++ style enforcement via [`CPPLINT.cfg`](CPPLINT.cfg)
-- **buildifier**: Bazel file formatting via [`.buildifier.json`](.buildifier.json)
+  and [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml)
+- **detect-secrets**: secret scanning against a maintained baseline via
+  [`.secrets.baseline`](.secrets.baseline) and
+  [`.github/workflows/detect-secrets.yml`](.github/workflows/detect-secrets.yml)
 - **gersemi**: CMake file formatting via [`.gersemirc`](.gersemirc) and
   [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
+- **hadolint**: Dockerfile linting via [`.hadolint.yaml`](.hadolint.yaml) and
+  [`.github/workflows/hadolint.yml`](.github/workflows/hadolint.yml)
+- **meson format**: Meson build file formatting enforced via
+  [`.github/workflows/meson-format.yml`](.github/workflows/meson-format.yml)
+- **validate-cff**: CFF schema validation via
+  [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml)
+- **yamllint**: YAML file linting via
+  [`.github/workflows/yamllint.yml`](.github/workflows/yamllint.yml) and
+  [`.yamllint.yaml`](.yamllint.yaml)
 - **CodeQL**: GitHub's semantic code analysis for C++ via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
 - **cppcheck**: static analysis with all checks enabled and suppressions
