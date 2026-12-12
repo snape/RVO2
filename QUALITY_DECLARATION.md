@@ -141,6 +141,8 @@ and on a daily schedule:
   a weekly schedule.
 - [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml):
   checks spelling in source files and documentation with codespell.
+- [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml): enforces
+  Google C++ style with cpplint.
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): builds the
   development environment Docker image (amd64 and arm64) on a weekly schedule.
 - [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml): enforces

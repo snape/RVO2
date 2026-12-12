@@ -67,6 +67,12 @@ repos:
       - id: codespell
         name: codespell
 
+  - repo: https://github.com/cpplint/cpplint
+    rev: 2.0.2
+    hooks:
+      - id: cpplint
+        name: cpplint
+
   - repo: https://github.com/hadolint/hadolint
     rev: v2.15.1
     hooks:
