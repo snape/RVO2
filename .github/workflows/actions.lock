@@ -24,6 +24,8 @@ workflows:
     '.github/workflows/codespell.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
+    '.github/workflows/cpplint.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/docker.yml':
         - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v7.4.0'

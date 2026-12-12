@@ -83,7 +83,7 @@ class RoadmapVertex {
 void setupScenario(
     RVO::RVOSimulator *simulator,
     std::vector<RoadmapVertex> &roadmap, /* NOLINT(runtime/references) */
-    std::vector<std::size_t> &goals) {           /* NOLINT(runtime/references) */
+    std::vector<std::size_t> &goals) {   /* NOLINT(runtime/references) */
 #if RVO_SEED_RANDOM_NUMBER_GENERATOR
   std::srand(static_cast<unsigned int>(std::time(NULL)));
 #endif /* RVO_SEED_RANDOM_NUMBER_GENERATOR */
@@ -239,8 +239,8 @@ void buildRoadmap(
 #endif /* _OPENMP */
   for (std::size_t i = 0U; i < 4U; ++i) {
     std::multimap<float, std::size_t> Q;
-    std::vector<std::multimap<float, std::size_t>::iterator> posInQ(roadmap.size(),
-                                                                    Q.end());
+    std::vector<std::multimap<float, std::size_t>::iterator> posInQ(
+        roadmap.size(), Q.end());
 
     roadmap[i].distToGoal[i] = 0.0F;
     posInQ[i] = Q.insert(std::make_pair(0.0F, i));
@@ -316,7 +316,6 @@ void setPreferredVelocities(RVO::RVOSimulator *simulator,
                               simulator->getAgentPosition(i)));
       }
     }
-
   }
 
   /* Perturb a little to avoid deadlocks due to perfect symmetry. */
