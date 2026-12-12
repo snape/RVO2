@@ -16,6 +16,8 @@ workflows:
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
+    '.github/workflows/clang-format.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/cmake.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/codeql.yml':
@@ -34,6 +36,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/hadolint.yml':
+        - 'actions/checkout@v7.0.1'
+    '.github/workflows/iwyu.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/markdownlint.yml':
         - 'actions/checkout@v7.0.1'
