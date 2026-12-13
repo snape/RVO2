@@ -50,7 +50,7 @@ repos:
           - parsable
 
   - repo: https://github.com/BlankSpruce/gersemi-pre-commit
-    rev: 0.27.2
+    rev: 0.30.0
     hooks:
       - id: gersemi
         name: gersemi
