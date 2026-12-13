@@ -87,5 +87,5 @@ jobs:
         shell: bash
       - name: codespell
         run: |
-          uvx codespell
+          uvx codespell==2.4.3
         shell: bash

@@ -98,5 +98,5 @@ jobs:
           echo "::add-matcher::${GITHUB_WORKSPACE}/.github/gersemi-matcher.json"
         shell: bash
       - name: gersemi
-        run: uvx --python 3.14 gersemi --check .
+        run: uvx --python 3.14 gersemi==0.30.0 --check .
         shell: bash
