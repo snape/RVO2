@@ -150,18 +150,21 @@ if(ENABLE_INSTALLATION)
       set(CMAKE_EXPERIMENTAL_GENERATE_SBOM ca494ed3-b261-4205-a01f-603c95e4cae0)
 
       install(
-        SBOM
-        ${RVO_LIBRARY}
-        EXPORT ${PROJECT_NAME}Targets
-        COMPONENT development
+        SBOM ${RVO_LIBRARY}
+        EXPORT
+        ${PROJECT_NAME}Targets
+        COMPONENT
+        development
         LICENSE
         Apache-2.0
       )
 
       export(
         SBOM ${RVO_LIBRARY}
-        EXPORT ${PROJECT_NAME}Targets
-        LICENSE Apache-2.0
+        EXPORT
+        ${PROJECT_NAME}Targets
+        LICENSE
+        Apache-2.0
       )
     endif()
   endif()

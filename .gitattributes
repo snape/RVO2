@@ -83,7 +83,6 @@ dep5                 text linguist-documentation whitespace-1
 Dockerfile           text whitespace-2
 LICENSE              text linguist-documentation linguist-vendored whitespace-0
 README.md            linguist-documentation
-requirements.txt     whitespace-2
 triggers             whitespace-0
 
 .github/**           export-ignore

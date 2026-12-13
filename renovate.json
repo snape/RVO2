@@ -1,6 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    ":enablePreCommit"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "uvx(?:\\s+--\\S+(?:\\s+\\S+)?)*\\s+(?<depName>[A-Za-z0-9_.-]+)==(?<currentValue>[^\\s]+)",
+        "--with\\s+(?<depName>[A-Za-z0-9_.-]+)==(?<currentValue>[^\\s]+)"
+      ],
+      "datasourceTemplate": "pypi"
+    }
   ]
 }

@@ -88,5 +88,5 @@ jobs:
         run: uv python install
         shell: bash
       - name: validate-cff
-        run: uvx cffconvert --validate
+        run: uvx cffconvert==2.0.0 --validate
         shell: bash
