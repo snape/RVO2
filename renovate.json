@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":enablePreCommit"
+    ":enablePreCommit",
+    "schedule:weekly"
   ],
   "customManagers": [
     {
@@ -15,6 +16,44 @@
         "--with\\s+(?<depName>[A-Za-z0-9_.-]+)==(?<currentValue>[^\\s]+)"
       ],
       "datasourceTemplate": "pypi"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchManagers": [
+        "devcontainer",
+        "docker-compose",
+        "dockerfile"
+      ],
+      "groupName": "docker"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "github-actions"
+    },
+    {
+      "matchManagers": [
+        "pre-commit"
+      ],
+      "groupName": "pre-commit"
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchPackageNames": [
+        "!gersemi"
+      ],
+      "groupName": "pypi"
     }
   ]
 }
