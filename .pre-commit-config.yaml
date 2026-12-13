@@ -74,7 +74,7 @@ repos:
         name: cpplint
 
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.15.1
+    rev: v2.16.1
     hooks:
       - id: hadolint
         name: hadolint
