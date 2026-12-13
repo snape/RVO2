@@ -164,6 +164,13 @@ and on a daily schedule:
   builds enable LTO (`-Db_lto=true`), `openmp`, and `werror`.
 - [`.github/workflows/reuse.yml`](.github/workflows/reuse.yml): verifies
   REUSE license compliance.
+- [`.github/workflows/sanitizer.yml`](.github/workflows/sanitizer.yml): runs the
+  test suite under AddressSanitizer, ThreadSanitizer, and
+  UndefinedBehaviorSanitizer on Ubuntu (amd64 and arm64).
+- [`.github/workflows/valgrind.yml`](.github/workflows/valgrind.yml): runs the
+  test suite under Valgrind on Ubuntu (amd64 and arm64) with full leak
+  checking on pushes to `main`, on a daily schedule, and on pull requests that
+  modify the workflow.
 - [`.github/workflows/validate-cff.yml`](.github/workflows/validate-cff.yml):
   validates [`CITATION.cff`](CITATION.cff) against the CFF schema.
 - [`.github/workflows/yamllint.yml`](.github/workflows/yamllint.yml): lints
@@ -282,6 +289,16 @@ treated as errors in CI:
   (workflow validation), REUSE compliance, case-conflict, JSON, YAML, and
   merge-conflict detection, end-of-file and trailing-whitespace normalization
   via [`.pre-commit-config.yaml`](.pre-commit-config.yaml)
+
+The following dynamic analysis tools are run against the test suite in CI:
+
+- **AddressSanitizer, ThreadSanitizer, UndefinedBehaviorSanitizer**: enabled
+  via [`.github/workflows/sanitizer.yml`](.github/workflows/sanitizer.yml)
+  on Ubuntu (amd64 and arm64) with `halt_on_error=1`
+- **Valgrind**: memory error detection via
+  [`.github/workflows/valgrind.yml`](.github/workflows/valgrind.yml) on
+  Ubuntu (amd64 and arm64) with `--leak-check=full` and
+  `--errors-for-leak-kinds=definite,indirect`
 
 ## Dependencies [5]
 

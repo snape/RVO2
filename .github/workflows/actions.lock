@@ -49,6 +49,10 @@ workflows:
     '.github/workflows/reuse.yml':
         - 'actions/checkout@v7.0.1'
         - 'fsfe/reuse-action@v6.0.0'
+    '.github/workflows/sanitizer.yml':
+        - 'actions/checkout@v7.0.1'
+    '.github/workflows/valgrind.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/validate-cff.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
