@@ -153,6 +153,8 @@ and on a daily schedule:
   the Dockerfile with hadolint.
 - [`.github/workflows/iwyu.yml`](.github/workflows/iwyu.yml): checks include
   hygiene with include-what-you-use.
+- [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml): measures
+  cyclomatic complexity with lizard.
 - [`.github/workflows/markdownlint.yml`](.github/workflows/markdownlint.yml):
   lints Markdown files with markdownlint.
 - [`.github/workflows/meson-format.yml`](.github/workflows/meson-format.yml):
@@ -285,6 +287,8 @@ treated as errors in CI:
   [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
 - **CodeQL**: GitHub's semantic code analysis for C++ via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
+- **lizard**: cyclomatic complexity analysis via
+  [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml)
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`
   (workflow validation), REUSE compliance, case-conflict, JSON, YAML, and
   merge-conflict detection, end-of-file and trailing-whitespace normalization
