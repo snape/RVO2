@@ -45,6 +45,7 @@ on:  # yamllint disable-line rule:truthy
       - '**/meson.build'
       - '**/meson.options'
       - .clang-format
+      - .clang-format-ignore
       - .github/workflows/clang-format.yml
   pull_request:
     branches:
@@ -55,6 +56,7 @@ on:  # yamllint disable-line rule:truthy
       - '**/meson.build'
       - '**/meson.options'
       - .clang-format
+      - .clang-format-ignore
       - .github/workflows/clang-format.yml
   schedule:
     - cron: '45 6 * * *'
