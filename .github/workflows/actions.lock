@@ -39,6 +39,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/iwyu.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/lizard.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/markdownlint.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/meson-format.yml':
