@@ -44,6 +44,8 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.cmake'
       - '**/*.cmake.in'
       - .gersemirc
+      - .gersemirc.yaml
+      - .gersemirc.yml
       - .github/workflows/gersemi.yml
   pull_request:
     branches:
@@ -53,6 +55,8 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.cmake'
       - '**/*.cmake.in'
       - .gersemirc
+      - .gersemirc.yaml
+      - .gersemirc.yml
       - .github/workflows/gersemi.yml
   schedule:
     - cron: '47 3 * * *'

@@ -44,6 +44,8 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.cmake.in'
       - '**/CMakeLists.txt'
       - .gersemirc
+      - .gersemirc.yaml
+      - .gersemirc.yml
       - CMakePresets.json
       - '**/meson.build'
       - '**/meson.options'
@@ -64,6 +66,8 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.cmake.in'
       - '**/CMakeLists.txt'
       - .gersemirc
+      - .gersemirc.yaml
+      - .gersemirc.yml
       - CMakePresets.json
       - '**/meson.build'
       - '**/meson.options'

@@ -56,6 +56,8 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.cmake.in'
       - '**/CMakeLists.txt'
       - .gersemirc
+      - .gersemirc.yaml
+      - .gersemirc.yml
       - CMakePresets.json
   pull_request:
     branches:
@@ -77,6 +79,8 @@ on:  # yamllint disable-line rule:truthy
       - '**/*.cmake.in'
       - '**/CMakeLists.txt'
       - .gersemirc
+      - .gersemirc.yaml
+      - .gersemirc.yml
       - CMakePresets.json
   schedule:
     - cron: '20 5 * * *'
