@@ -143,6 +143,10 @@ and on a daily schedule:
   a weekly schedule.
 - [`.github/workflows/codespell.yml`](.github/workflows/codespell.yml):
   checks spelling in source files and documentation with codespell.
+- [`.github/workflows/coverage.yml`](.github/workflows/coverage.yml):
+  measures code coverage with gcovr on Ubuntu (amd64 and arm64), publishes
+  an XML report artifact, and uploads results to Codecov for pushes and
+  same-repository pull requests.
 - [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml): enforces
   Google C++ style with cpplint.
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): builds the
@@ -254,10 +258,12 @@ individual API functions are not currently present.
 
 ### Coverage [4.iii]
 
-Code coverage is not currently tracked. The three simulation scenarios provide
-broad functional coverage of the library, but no formal coverage measurement
-or policy is in place. This is a known gap relative to Quality Level 2
-requirements.
+Code coverage is measured in CI on Ubuntu (amd64 and arm64) via
+[`.github/workflows/coverage.yml`](.github/workflows/coverage.yml) using `gcovr`
+over the simulation test suite when C++ or Meson files change (and on a daily
+schedule). Combined Cobertura XML reports are published as workflow artifacts
+and uploaded to Codecov on pushes and same-repository pull requests (skipped for
+fork pull requests).
 
 ### Performance [4.iv]
 
