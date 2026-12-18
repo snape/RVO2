@@ -103,7 +103,7 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             cmake \
             dnf-plugins-core \
@@ -113,9 +113,19 @@ jobs:
             graphviz \
             make \
             pkgconf-pkg-config \
-            rpm-build
+            rpm-build) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            cmake \
+            dnf-plugins-core \
+            gcc-c++ \
+            git \
+            glibc-langpack-en \
+            graphviz \
+            make \
+            pkgconf-pkg-config \
+            rpm-build)
           dnf config-manager --set-enabled crb
-          dnf install -q -y --setopt=retries=4 doxygen
+          dnf install -q -y doxygen || (sleep 15; dnf install -q -y doxygen)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -251,7 +261,7 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y --setopt=retries=4 \
+          (dnf install -q -y \
             ca-certificates \
             cmake \
             doxygen \
@@ -261,7 +271,17 @@ jobs:
             graphviz \
             make \
             pkgconf-pkg-config \
-            rpm-build
+            rpm-build) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            cmake \
+            doxygen \
+            gcc-c++ \
+            git \
+            glibc-langpack-en \
+            graphviz \
+            make \
+            pkgconf-pkg-config \
+            rpm-build)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
