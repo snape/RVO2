@@ -81,7 +81,8 @@ on:  # yamllint disable-line rule:truthy
       - gradlew
       - gradlew.bat
   schedule:
-    - cron: '7 0 * * *'
+    - cron: '7 0 * * 1,4'
+    - cron: '7 0 * * 0,2,3,5,6'
 
 permissions:
   contents: read
@@ -101,12 +102,17 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          (dnf install -q -y \
             ca-certificates \
             git \
             glibc-devel \
             wget \
-            which
+            which) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            git \
+            glibc-devel \
+            wget \
+            which)
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
@@ -150,11 +156,15 @@ jobs:
         run: |
           echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" \
             >> /etc/apk/repositories
-          apk add --no-cache \
+          (apk add -q --no-cache \
             bazel \
             ca-certificates \
             git \
-            tar
+            tar) || (sleep 15; apk add -q --no-cache \
+            bazel \
+            ca-certificates \
+            git \
+            tar)
           . /etc/os-release
           echo "os=${ID}-${VERSION_ID}" >> "$GITHUB_OUTPUT"
         shell: sh
@@ -236,12 +246,17 @@ jobs:
         id: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          (dnf install -q -y \
             ca-certificates \
             git \
             glibc-devel \
             wget \
-            which
+            which) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            git \
+            glibc-devel \
+            wget \
+            which)
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
@@ -276,15 +291,18 @@ jobs:
 
   bazel-macos:
     name: bazel macos arm64
+    if: github.event_name != 'schedule' || github.event.schedule == '7 0 * * 1,4'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: setup
         run: |
           brew update -q || (sleep 15; brew update -q)
-          brew install -q \
+          (brew install -q \
             bazelisk \
-            git
+            git) || (sleep 15; brew install -q \
+            bazelisk \
+            git)
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_NO_ANALYTICS: 1
@@ -325,12 +343,17 @@ jobs:
         id: setup
         run: |
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
-          zypper -n -q in --no-recommends \
+          (zypper -n -q in --no-recommends \
             ca-certificates \
             git \
             glibc-devel \
             wget \
-            which
+            which) || (sleep 15; zypper -n -q in --no-recommends \
+            ca-certificates \
+            git \
+            glibc-devel \
+            wget \
+            which)
           wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64

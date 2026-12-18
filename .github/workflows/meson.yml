@@ -83,7 +83,8 @@ on:  # yamllint disable-line rule:truthy
       - .gersemirc.yml
       - CMakePresets.json
   schedule:
-    - cron: '7 2 * * *'
+    - cron: '7 2 * * 3,6'
+    - cron: '7 2 * * 0,1,2,4,5'
 
 permissions:
   contents: read
@@ -102,7 +103,7 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          (dnf install -q -y \
             ca-certificates \
             dnf-plugins-core \
             gcc-c++ \
@@ -110,7 +111,15 @@ jobs:
             glibc-langpack-en \
             meson \
             ninja-build \
-            pkgconf
+            pkgconf) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            dnf-plugins-core \
+            gcc-c++ \
+            git \
+            glibc-langpack-en \
+            meson \
+            ninja-build \
+            pkgconf)
           dnf config-manager --set-enabled crb
         shell: bash
       - name: checkout
@@ -217,14 +226,21 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          (dnf install -q -y \
             ca-certificates \
             gcc-c++ \
             git \
             glibc-langpack-en \
             meson \
             ninja-build \
-            pkgconf
+            pkgconf) || (sleep 15; dnf install -q -y \
+            ca-certificates \
+            gcc-c++ \
+            git \
+            glibc-langpack-en \
+            meson \
+            ninja-build \
+            pkgconf)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -247,16 +263,20 @@ jobs:
 
   meson-macos:
     name: meson macos arm64
+    if: github.event_name != 'schedule' || github.event.schedule == '7 2 * * 3,6'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: setup
         run: |
           brew update -q || (sleep 15; brew update -q)
-          brew install -q \
+          (brew install -q \
             git \
             meson \
-            ninja
+            ninja) || (sleep 15; brew install -q \
+            git \
+            meson \
+            ninja)
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_NO_ANALYTICS: 1
@@ -291,13 +311,19 @@ jobs:
       - name: setup
         run: |
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
-          zypper -n -q in --no-recommends \
+          (zypper -n -q in --no-recommends \
             ca-certificates \
             gcc-c++ \
             git \
             meson \
             ninja \
-            pkgconf
+            pkgconf) || (sleep 15; zypper -n -q in --no-recommends \
+            ca-certificates \
+            gcc-c++ \
+            git \
+            meson \
+            ninja \
+            pkgconf)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
