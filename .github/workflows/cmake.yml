@@ -83,7 +83,8 @@ on:  # yamllint disable-line rule:truthy
       - gradlew
       - gradlew.bat
   schedule:
-    - cron: '7 1 * * *'
+    - cron: '7 1 * * 2,5'
+    - cron: '7 1 * * 0,1,3,4,6'
 
 permissions:
   contents: read
@@ -102,7 +103,7 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          dnf install -q -y --setopt=retries=4 \
             ca-certificates \
             cmake \
             dnf-plugins-core \
@@ -114,7 +115,7 @@ jobs:
             pkgconf-pkg-config \
             rpm-build
           dnf config-manager --set-enabled crb
-          dnf install -q -y doxygen
+          dnf install -q -y --setopt=retries=4 doxygen
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
@@ -250,7 +251,7 @@ jobs:
       - name: setup
         run: |
           dnf makecache -q --refresh || (sleep 15; dnf makecache -q --refresh)
-          dnf install -q -y \
+          dnf install -q -y --setopt=retries=4 \
             ca-certificates \
             cmake \
             doxygen \
@@ -291,17 +292,22 @@ jobs:
 
   cmake-macos:
     name: cmake macos arm64
+    if: github.event_name != 'schedule' || github.event.schedule == '7 1 * * 2,5'
     runs-on: macos-26
     timeout-minutes: 30
     steps:
       - name: setup
         run: |
           brew update -q || (sleep 15; brew update -q)
-          brew install -q \
+          (brew install -q \
             cmake \
             doxygen \
             git \
-            graphviz
+            graphviz) || (sleep 15; brew install -q \
+            cmake \
+            doxygen \
+            git \
+            graphviz)
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_NO_ANALYTICS: 1
@@ -344,7 +350,7 @@ jobs:
       - name: setup
         run: |
           zypper -n -q ref || (sleep 15; zypper -n -q ref)
-          zypper -n -q in --no-recommends \
+          (zypper -n -q in --no-recommends \
             ca-certificates \
             cmake \
             doxygen \
@@ -353,7 +359,16 @@ jobs:
             graphviz \
             make \
             pkgconf \
-            rpm-build
+            rpm-build) || (sleep 15; zypper -n -q in --no-recommends \
+            ca-certificates \
+            cmake \
+            doxygen \
+            gcc-c++ \
+            git \
+            graphviz \
+            make \
+            pkgconf \
+            rpm-build)
         shell: bash
       - name: checkout
         uses: actions/checkout@v7.0.1
