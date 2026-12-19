@@ -113,7 +113,8 @@ jobs:
             glibc-devel \
             wget \
             which)
-          wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
+          wget --tries=4 --waitretry=15 --retry-connrefused \
+              --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -199,12 +200,19 @@ jobs:
       - name: setup
         id: setup
         run: |
-          pacman --needed --noconfirm --noprogressbar -S -u -y \
+          (pacman --needed --noconfirm --noprogressbar -S -u -y \
             ca-certificates \
             git \
             wget \
-            which
-          wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
+            which) \
+            || (sleep 15; pacman --needed --noconfirm \
+                --noprogressbar -S -u -y \
+            ca-certificates \
+            git \
+            wget \
+            which)
+          wget --tries=4 --waitretry=15 --retry-connrefused \
+              --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -257,7 +265,8 @@ jobs:
             glibc-devel \
             wget \
             which)
-          wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
+          wget --tries=4 --waitretry=15 --retry-connrefused \
+              --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -354,7 +363,8 @@ jobs:
             glibc-devel \
             wget \
             which)
-          wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
+          wget --tries=4 --waitretry=15 --retry-connrefused \
+              --retry-on-http-error=429,500,502,503,504 \
             -qO /usr/local/bin/bazelisk \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
           chmod +x /usr/local/bin/bazelisk
@@ -397,13 +407,20 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             g++ \
             git \
-            wget
-          wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
+            wget) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            g++ \
+            git \
+            wget)
+          wget --tries=4 --waitretry=15 --retry-connrefused \
+              --retry-on-http-error=429,500,502,503,504 \
             -q \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-amd64.deb
           dpkg -i bazelisk-amd64.deb
@@ -448,13 +465,20 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             g++ \
             git \
-            wget
-          wget --tries=4 --waitretry=15 --retry-on-http-error=429,500,502,503,504 \
+            wget) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            g++ \
+            git \
+            wget)
+          wget --tries=4 --waitretry=15 --retry-connrefused \
+              --retry-on-http-error=429,500,502,503,504 \
             -q \
             https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-arm64.deb
           dpkg -i bazelisk-arm64.deb
@@ -599,6 +623,8 @@ jobs:
                 $bazeliskTmp = "$bazeliskExe.tmp"
                 New-Item -ItemType Directory -Force -Path $bazeliskDir | Out-Null
                 Invoke-WebRequest `
+                  -MaximumRetryCount 4 `
+                  -RetryIntervalSec 15 `
                   -OutFile $bazeliskTmp `
                   -Uri `
                   https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-windows-arm64.exe

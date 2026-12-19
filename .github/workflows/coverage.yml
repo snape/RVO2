@@ -110,7 +110,7 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             g++ \
@@ -119,7 +119,17 @@ jobs:
             meson \
             ninja-build \
             pkgconf \
-            python3
+            python3) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            g++ \
+            gcovr \
+            git \
+            meson \
+            ninja-build \
+            pkgconf \
+            python3)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -198,13 +208,20 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             curl \
             gcovr \
             git \
-            gpg
+            gpg) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            curl \
+            gcovr \
+            git \
+            gpg)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
