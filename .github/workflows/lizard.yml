@@ -77,10 +77,14 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
-            git
+            git) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            git)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -93,7 +97,7 @@ jobs:
         with:
           enable-cache: true
       - name: install python
-        run: uv python install
+        run: uv python install || (sleep 15; uv python install)
         shell: bash
       - name: add problem matcher
         run: |

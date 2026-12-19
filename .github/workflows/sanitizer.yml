@@ -110,14 +110,22 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             g++ \
             git \
             meson \
             ninja-build \
-            pkgconf
+            pkgconf) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            g++ \
+            git \
+            meson \
+            ninja-build \
+            pkgconf)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -164,14 +172,22 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             g++ \
             git \
             meson \
             ninja-build \
-            pkgconf
+            pkgconf) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            g++ \
+            git \
+            meson \
+            ninja-build \
+            pkgconf)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
@@ -215,14 +231,22 @@ jobs:
         run: |
           apt-get -qq -o APT::Acquire::Retries=4 update \
             || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
-          apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
               --no-install-recommends install \
             ca-certificates \
             g++ \
             git \
             meson \
             ninja-build \
-            pkgconf
+            pkgconf) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            g++ \
+            git \
+            meson \
+            ninja-build \
+            pkgconf)
         env:
           DEBIAN_FRONTEND: noninteractive
         shell: bash
