@@ -132,6 +132,8 @@ and on a daily schedule:
   against their respective schemas.
 - [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml):
   enforces code formatting via clang-format.
+- [`.github/workflows/clang-tidy.yml`](.github/workflows/clang-tidy.yml):
+  runs clang-tidy static analysis with warnings as errors.
 - [`.github/workflows/cmake.yml`](.github/workflows/cmake.yml): builds and tests
   with CMake on AlmaLinux, Alpine Linux, Arch Linux, Fedora, openSUSE, Ubuntu
   (amd64 and arm64), macOS (arm64), and Windows (amd64 and arm64).
@@ -292,9 +294,9 @@ errors in CI (except `yamllint` line-length warnings, since CI runs without
   (Google style with `PointerAlignment: Right`) and
   [`.github/workflows/clang-format.yml`](.github/workflows/clang-format.yml)
 - **clang-tidy**: static analysis via [`.clang-tidy`](.clang-tidy), enabling
-  `bugprone-*`, `cert-*`, `clang-analyzer-*`, `cppcoreguidelines-*`,
-  `google-*`, `performance-*`, `portability-*`, `readability-*`, and
-  `openmp-*` checks, with `WarningsAsErrors: '*'`
+  `bugprone-*`, `cert-*`, `clang-analyzer-*`, `concurrency-*`,
+  `cppcoreguidelines-*`, `google-*`, `performance-*`, `portability-*`,
+  `readability-*`, and `openmp-*` checks, with `WarningsAsErrors: '*'`
 - **CodeQL**: GitHub's semantic code analysis for C++ via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
 - **codespell**: spell checking via

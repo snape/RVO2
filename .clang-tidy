@@ -40,6 +40,7 @@ Checks: >
   cert-*,
   clang-analyzer-*,
   clang-diagnostic-*,
+  concurrency-*,
   cppcoreguidelines-*,
   google-*,
   misc-*,
@@ -48,19 +49,27 @@ Checks: >
   portability-*,
   readability-*,
   -bugprone-easily-swappable-parameters,
-  -bugprone-exception-escape,
+  -bugprone-random-generator-seed,
   -cert-msc30-c,
   -cert-msc32-c,
   -cert-msc50-cpp,
   -cert-msc51-cpp,
   -clang-analyzer-security.insecureAPI.rand,
+  -concurrency-mt-unsafe,
+  -cppcoreguidelines-avoid-do-while,
   -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,
+  -misc-include-cleaner,
   -misc-no-recursion,
+  -misc-predictable-rand,
   -readability-function-cognitive-complexity,
   -readability-identifier-length,
-  -readability-magic-numbers
+  -readability-magic-numbers,
+  -readability-math-missing-parentheses
 
 CheckOptions:
+  - key: bugprone-exception-escape.CheckMain
+    value: 0
   - key: misc-non-private-member-variables-in-classes.IgnoreClassesWithAllMemberVariablesBeingPublic
     value: 1
 
