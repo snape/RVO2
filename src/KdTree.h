@@ -115,7 +115,7 @@ class KdTree {
    * @brief     Deletes the specified obstacle tree node.
    * @param[in] node A pointer to the obstacle tree node to be deleted.
    */
-  void deleteObstacleTree(ObstacleTreeNode *node);
+  static void deleteObstacleTree(ObstacleTreeNode *node);
 
   /**
    * @brief         Recursive function to compute the neighbors of the specified
@@ -137,8 +137,8 @@ class KdTree {
    * @param[in,out] rangeSq The squared range around the agent.
    * @param[in]     node    The current obstacle k-D tree node.
    */
-  void queryObstacleTreeRecursive(Agent *agent, float rangeSq,
-                                  const ObstacleTreeNode *node) const;
+  static void queryObstacleTreeRecursive(Agent *agent, float rangeSq,
+                                         const ObstacleTreeNode *node);
 
   /**
    * @brief     Queries the visibility between two points within a specified
@@ -166,9 +166,9 @@ class KdTree {
    * @return    True if q1 and q2 are mutually visible within the radius; false
    *            otherwise.
    */
-  bool queryVisibilityRecursive(const Vector2 &vector1, const Vector2 &vector2,
-                                float radius,
-                                const ObstacleTreeNode *node) const;
+  static bool queryVisibilityRecursive(const Vector2 &vector1,
+                                       const Vector2 &vector2, float radius,
+                                       const ObstacleTreeNode *node);
 
   /* Not implemented. */
   KdTree(const KdTree &other);

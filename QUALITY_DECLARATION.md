@@ -147,6 +147,10 @@ and on a daily schedule:
   measures code coverage with gcovr on Ubuntu (amd64 and arm64), publishes
   an XML report artifact, and uploads results to Codecov for pushes and
   same-repository pull requests.
+- [`.github/workflows/cppcheck.yml`](.github/workflows/cppcheck.yml): runs
+  cppcheck static analysis with all checks enabled and suppressions configured
+  via [`.cppcheck-suppressions.xml`](.cppcheck-suppressions.xml); results are
+  uploaded to GitHub Code Scanning as SARIF.
 - [`.github/workflows/cpplint.yml`](.github/workflows/cpplint.yml): enforces
   Google C++ style with cpplint.
 - [`.github/workflows/docker.yml`](.github/workflows/docker.yml): builds the
@@ -293,6 +297,9 @@ treated as errors in CI:
   [`.github/workflows/gersemi.yml`](.github/workflows/gersemi.yml)
 - **CodeQL**: GitHub's semantic code analysis for C++ via
   [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml)
+- **cppcheck**: static analysis with all checks enabled and suppressions
+  configured via [`.cppcheck-suppressions.xml`](.cppcheck-suppressions.xml);
+  results uploaded to GitHub Code Scanning as SARIF
 - **lizard**: cyclomatic complexity analysis via
   [`.github/workflows/lizard.yml`](.github/workflows/lizard.yml)
 - **pre-commit hooks**: `codespell` (spell checking), `yamllint`, `actionlint`

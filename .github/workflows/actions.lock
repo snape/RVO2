@@ -32,6 +32,10 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'codecov/codecov-action@v7.1.1'
         - 'codecov/test-results-action@v1.2.1'
+    '.github/workflows/cppcheck.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'github/codeql-action@v4.39.6'
     '.github/workflows/cpplint.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/docker.yml':

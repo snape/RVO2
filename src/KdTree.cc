@@ -229,7 +229,6 @@ void KdTree::buildAgentTreeRecursive(std::size_t begin, std::size_t end,
 
     if (left == begin) {
       ++left;
-      ++right;
     }
 
     agentTree_[node].left = node + 1U;
@@ -440,7 +439,7 @@ void KdTree::queryAgentTreeRecursive(Agent *agent, float &rangeSq,
 }
 
 void KdTree::queryObstacleTreeRecursive(Agent *agent, float rangeSq,
-                                        const ObstacleTreeNode *node) const {
+                                        const ObstacleTreeNode *node) {
   if (node != NULL) {
     const Obstacle *const obstacle1 = node->obstacle;
     const Obstacle *const obstacle2 = obstacle1->next_;
@@ -475,7 +474,7 @@ bool KdTree::queryVisibility(const Vector2 &vector1, const Vector2 &vector2,
 
 bool KdTree::queryVisibilityRecursive(const Vector2 &vector1,
                                       const Vector2 &vector2, float radius,
-                                      const ObstacleTreeNode *node) const {
+                                      const ObstacleTreeNode *node) {
   if (node != NULL) {
     const Obstacle *const obstacle1 = node->obstacle;
     const Obstacle *const obstacle2 = obstacle1->next_;
