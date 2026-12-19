@@ -61,6 +61,7 @@
 *.options            text diff=python linguist-language=meson whitespace-4
 *.pc.in              text whitespace-2
 *.txt                text
+*.xml                text whitespace-2
 *.yaml               text whitespace-2
 *.yml                text whitespace-2
 
@@ -79,7 +80,6 @@ actions.lock         linguist-language=YAML whitespace-4
 Brewfile             text diff=ruby export-ignore whitespace-4
 CMakeLists.txt       whitespace-2
 CODEOWNERS           text whitespace-2
-dep5                 text linguist-documentation whitespace-1
 Dockerfile           text whitespace-2
 LICENSE              text linguist-documentation linguist-vendored whitespace-0
 README.md            linguist-documentation

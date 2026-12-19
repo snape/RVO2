@@ -1,0 +1,132 @@
+#
+# clang-tidy.yml
+# RVO2 Library
+#
+# SPDX-FileCopyrightText: 2008 University of North Carolina at Chapel Hill
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Please send all bug reports to <geom@cs.unc.edu>.
+#
+# The authors may be contacted via:
+#
+# Jur van den Berg, Stephen J. Guy, Jamie Snape, Ming C. Lin, Dinesh Manocha
+# Dept. of Computer Science
+# 201 S. Columbia St.
+# Frederick P. Brooks, Jr. Computer Science Bldg.
+# Chapel Hill, N.C. 27599-3175
+# United States of America
+#
+# <https://gamma.cs.unc.edu/RVO2/>
+#
+
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+---
+name: clang-tidy
+
+on:  # yamllint disable-line rule:truthy
+  push:
+    branches:
+      - main
+    paths:
+      - '**/*.cc'
+      - '**/*.h'
+      - '**/*.h.in'
+      - '**/meson.build'
+      - '**/meson.options'
+      - .clang-tidy
+      - .github/clang-tidy-matcher.json
+      - .github/workflows/clang-tidy.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '**/*.cc'
+      - '**/*.h'
+      - '**/*.h.in'
+      - '**/meson.build'
+      - '**/meson.options'
+      - .clang-tidy
+      - .github/clang-tidy-matcher.json
+      - .github/workflows/clang-tidy.yml
+  schedule:
+    - cron: '50 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  clang-tidy:
+    name: clang-tidy
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 15
+    steps:
+      - name: setup
+        run: |
+          apt-get -qq -o APT::Acquire::Retries=4 update \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 update)
+          (apt-get -qq -o APT::Acquire::Retries=4 -o Dpkg::Use-Pty=0 \
+              --no-install-recommends install \
+            ca-certificates \
+            clang-22 \
+            clang-tidy-22 \
+            clang-tools-22 \
+            git \
+            meson \
+            ninja-build \
+            pkgconf) \
+            || (sleep 15; apt-get -qq -o APT::Acquire::Retries=4 \
+                -o Dpkg::Use-Pty=0 --no-install-recommends install \
+            ca-certificates \
+            clang-22 \
+            clang-tidy-22 \
+            clang-tools-22 \
+            git \
+            meson \
+            ninja-build \
+            pkgconf)
+          update-alternatives --install /usr/bin/clang clang /usr/bin/clang-22 100 \
+            --slave /usr/bin/clang++ clang++ /usr/bin/clang++-22
+          update-alternatives --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-22 100 \
+            --slave /usr/bin/run-clang-tidy run-clang-tidy /usr/bin/run-clang-tidy-22
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        shell: bash
+      - name: checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: setup build
+        env:
+          CC: clang
+          CXX: clang++
+        run: |
+          meson setup \
+            -Db_lto=false \
+            -Dopenmp=disabled \
+            _build
+        shell: bash
+      - name: add problem matcher
+        run: |
+          echo "::add-matcher::${GITHUB_WORKSPACE}/.github/clang-tidy-matcher.json"
+        shell: bash
+      - name: clang-tidy
+        run: |
+          ninja -C _build clang-tidy
+        shell: bash

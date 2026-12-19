@@ -146,7 +146,7 @@ void setupScenario(
 }
 
 #if RVO_OUTPUT_TIME_AND_POSITIONS
-void updateVisualization(RVO::RVOSimulator *simulator) {
+void updateVisualization(const RVO::RVOSimulator *simulator) {
   /* Output the current global time. */
   std::cout << simulator->getGlobalTime();
 
@@ -155,7 +155,7 @@ void updateVisualization(RVO::RVOSimulator *simulator) {
     std::cout << " " << simulator->getAgentPosition(i);
   }
 
-  std::cout << std::endl;
+  std::cout << '\n';
 }
 #endif /* RVO_OUTPUT_TIME_AND_POSITIONS */
 
@@ -174,12 +174,14 @@ void setPreferredVelocities(RVO::RVOSimulator *simulator,
     }
 
     simulator->setAgentPrefVelocity(i, goalVector);
+  }
 
+  for (std::size_t i = 0U; i < simulator->getNumAgents(); ++i) {
     /* Perturb a little to avoid deadlocks due to perfect symmetry. */
-    float angle = static_cast<float>(std::rand()) * RVO_TWO_PI /
-                  static_cast<float>(RAND_MAX);
-    float dist = static_cast<float>(std::rand()) * 0.0001F /
-                 static_cast<float>(RAND_MAX);
+    const float angle = static_cast<float>(std::rand()) * RVO_TWO_PI /
+                        static_cast<float>(RAND_MAX);
+    const float dist = static_cast<float>(std::rand()) * 0.0001F /
+                       static_cast<float>(RAND_MAX);
 
     simulator->setAgentPrefVelocity(
         i, simulator->getAgentPrefVelocity(i) +

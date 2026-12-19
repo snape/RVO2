@@ -18,6 +18,8 @@ workflows:
         - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/clang-format.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/clang-tidy.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/cmake.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/codeql.yml':

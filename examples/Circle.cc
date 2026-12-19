@@ -80,7 +80,7 @@ void setupScenario(
 }
 
 #if RVO_OUTPUT_TIME_AND_POSITIONS
-void updateVisualization(RVO::RVOSimulator *simulator) {
+void updateVisualization(const RVO::RVOSimulator *simulator) {
   /* Output the current global time. */
   std::cout << simulator->getGlobalTime();
 
@@ -89,7 +89,7 @@ void updateVisualization(RVO::RVOSimulator *simulator) {
     std::cout << " " << simulator->getAgentPosition(i);
   }
 
-  std::cout << std::endl;
+  std::cout << '\n';
 }
 #endif /* RVO_OUTPUT_TIME_AND_POSITIONS */
 

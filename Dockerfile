@@ -54,10 +54,10 @@ RUN export DEBIAN_FRONTEND=noninteractive \
   && apt-get update -qq \
   && apt-get install --no-install-recommends -o Dpkg::Use-Pty=0 -qy \
     ca-certificates \
-    clang \
-    clang-format \
-    clang-tidy \
-    clang-tools \
+    clang-22 \
+    clang-format-22 \
+    clang-tidy-22 \
+    clang-tools-22 \
     cmake \
     codespell \
     cppcheck \
@@ -103,6 +103,13 @@ RUN export DEBIAN_FRONTEND=noninteractive \
     valgrind \
     yamllint \
   && rm -rf /var/lib/apt/lists/* \
+  && update-alternatives --install /usr/bin/clang clang /usr/bin/clang-22 100 \
+    --slave /usr/bin/clang++ clang++ /usr/bin/clang++-22 \
+  && update-alternatives --install /usr/bin/clang-format clang-format /usr/bin/clang-format-22 100 \
+  && update-alternatives --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-22 100 \
+    --slave /usr/bin/clang-apply-replacements clang-apply-replacements /usr/bin/clang-apply-replacements-22 \
+    --slave /usr/bin/run-clang-tidy run-clang-tidy /usr/bin/run-clang-tidy-22 \
+  && update-alternatives --install /usr/bin/scan-build scan-build /usr/bin/scan-build-22 100 \
   && curl -fsSLO \
     https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-${TARGETARCH:-amd64}.deb \
   && dpkg -i bazelisk-${TARGETARCH:-amd64}.deb \
