@@ -130,7 +130,7 @@ jobs:
             --project=_build/compile_commands.json \
             --safety \
             --suppress-xml=.cppcheck-suppressions.xml | \
-            jq '.["$schema"] = "https://schemastore.org" | .runs[].artifacts = []' \
+            jq '.runs[].artifacts = []' \
             > /tmp/cppcheck-results.sarif
           jq -e '[.runs[].results[]] | length == 0' /tmp/cppcheck-results.sarif
         shell: bash
