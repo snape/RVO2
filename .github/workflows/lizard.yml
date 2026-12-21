@@ -105,5 +105,5 @@ jobs:
         shell: bash
       - name: lizard
         run: |
-          uvx lizard==1.26.1 --warnings_only --CCN 52 src/ examples/
+          uvx lizard==1.26.2 --warnings_only --CCN 52 src/ examples/
         shell: bash
