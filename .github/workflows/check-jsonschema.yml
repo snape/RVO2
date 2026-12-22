@@ -41,6 +41,8 @@ on:  # yamllint disable-line rule:truthy
       - main
     paths:
       - '**/*.json'
+      - .codecov.yml
+      - .gersemirc
       - .github/actionlint.yaml
       - .github/workflows/*.yaml
       - .github/workflows/*.yml
@@ -53,6 +55,8 @@ on:  # yamllint disable-line rule:truthy
       - main
     paths:
       - '**/*.json'
+      - .codecov.yml
+      - .gersemirc
       - .github/actionlint.yaml
       - .github/workflows/*.yaml
       - .github/workflows/*.yml
@@ -136,6 +140,18 @@ jobs:
           uvx check-jsonschema==0.40.0 \
             --schemafile https://json.schemastore.org/actionlint.json \
             .github/actionlint.yaml
+        shell: bash
+      - name: check-codecov
+        run: |
+          uvx check-jsonschema==0.40.0 \
+            --schemafile https://json.schemastore.org/codecov.json \
+            .codecov.yml
+        shell: bash
+      - name: check-gersemi
+        run: |
+          uvx check-jsonschema==0.40.0 --default-filetype yaml --schemafile \
+            https://raw.githubusercontent.com/BlankSpruce/gersemi/0.27.2/gersemi/configuration.schema.json \
+            .gersemirc
         shell: bash
       - name: check-hadolint
         run: |
