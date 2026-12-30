@@ -327,6 +327,11 @@ option(ENABLE_INSTALLATION "Enable installation" ${PROJECT_IS_TOP_LEVEL})
 
 add_subdirectory(src)
 add_subdirectory(examples)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
+
 add_subdirectory(doc)
 
 if(ENABLE_INSTALLATION)
