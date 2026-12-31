@@ -152,8 +152,10 @@ examples_enabled = not (
     )
 )
 
+tests_enabled = false
 subdir('src')
 subdir('examples')
+subdir('tests')
 
 if not meson.is_subproject()
     license_dir = get_option('licensedir')
@@ -176,6 +178,7 @@ summary(
         'install': not meson.is_subproject(),
         'openmp': openmp_dep.found(),
         'subproject': meson.is_subproject(),
+        'tests': tests_enabled,
         'werror': get_option('werror'),
     },
     section: 'Configuration',

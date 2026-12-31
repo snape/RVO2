@@ -47,3 +47,10 @@ option(
     value: 'disabled',
     description: 'Enable OpenMP parallelization if available',
 )
+
+option(
+    'tests',
+    type: 'feature',
+    value: 'auto',
+    description: 'Build unit tests',
+)

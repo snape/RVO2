@@ -116,6 +116,7 @@ jobs:
             g++ \
             gcovr \
             git \
+            libgtest-dev \
             meson \
             ninja-build \
             pkgconf \
@@ -126,6 +127,7 @@ jobs:
             g++ \
             gcovr \
             git \
+            libgtest-dev \
             meson \
             ninja-build \
             pkgconf \
@@ -154,7 +156,7 @@ jobs:
         shell: bash
       - name: test
         run: |
-          meson test -C _build --print-errorlogs --timeout-multiplier 4
+          meson test -C _build --suite unit --print-errorlogs --timeout-multiplier 4
         shell: bash
       - name: coverage-xml
         run: |
